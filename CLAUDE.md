@@ -10,7 +10,7 @@ than cleverness.
 - coach/            the plugin: Coach output style, /coach skill,
                     /coach-on and /coach-off, prompt-watcher hook,
                     prompt-tester and fact-checker subagents
-- coach/skills/coach/principles/   coaching knowledge, written in Bella's words
+- coach/skills/coach/principles/   coaching knowledge: links to Anthropic lessons
 - examples/         before-and-after prompts with explanations
 - failure-gallery/  experiments: prompt, output, why it failed, mitigation
 - evals/            test tasks, scoring rubric, results
@@ -19,7 +19,9 @@ than cleverness.
 - No real patient data. Every healthcare example is made up, uses obviously
   fake names, and is labeled "Fictional example."
 - No secrets: no API keys, tokens, emails, or personal info in any file.
-- Never copy Claude Academy course text. Link to the lesson instead.
+- Never copy Claude Academy course text. Coach principles come only from
+  Anthropic's official lessons, docs, blog and news posts, always credited
+  and linked.
 - Never commit HANDOFF.md, notes/, or the learning log.
 - Don't overclaim. Describe what the coach does, including its limits.
 
@@ -31,8 +33,6 @@ than cleverness.
   This applies to building this project, not to the coach's own responses.
 - Keep each change small and say what it does and why.
 - Always ask before committing or pushing.
-- Principles files are drafted from Bella's own answers. Ask her questions;
-  don't invent her views.
 - Test the coach in a separate practice folder, not in this repo, so these
   build rules don't mix with the coach's behavior.
 
