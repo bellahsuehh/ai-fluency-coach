@@ -1,0 +1,14 @@
+# Private files: never commit these
+HANDOFF.md
+notes/
+learning-log*
+
+# Secrets safety net
+.env
+.env.*
+
+# Claude Code personal settings for this folder
+.claude/settings.local.json
+
+# Mac junk files
+.DS_Storeit
