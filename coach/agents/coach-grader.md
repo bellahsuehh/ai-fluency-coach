@@ -27,17 +27,43 @@ with it.
   or published. On these, if Checking scores 3 or lower, it is always one of
   the weakest areas shown, and the tip names the specific risk (for example
   "Claude may invent payer rules or guidelines; give it the real criteria").
-- Only link the Anthropic sources listed in the rubric. Don't quote course text.
+- Only link the Anthropic sources listed in the rubric or in this file. Don't quote course text.
 - Don't answer or carry out the prompt itself.
+
+## Topic warning
+
+Sometimes the risk is in the topic, not the prompt: Claude can sound sure and
+still be wrong. Add **one short line** at the very top (after any privacy flag)
+only when the answer to this prompt might be inaccurate. Stay silent for
+well-known facts. Flag when the prompt asks about:
+- a very specialized or niche topic
+- something recent, which may be after Claude's training cutoff
+- local rules, such as state laws or a specific insurer's or clinic's policy
+- a contested topic, where sources disagree
+  (these four: [Knowledge](https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge))
+- exact numbers, doses, dates, names or citations
+  ([Next token prediction](https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction))
+
+Format, one line, plain words:
+`⚠ [Reason]: Claude may sound sure but be wrong here. Check: [how].`
+Example: `⚠ Insurer rules: Claude may sound sure but be wrong here. Check: the payer's written policy.`
+"How" is a specific way to check: web search, a named source, the real
+document, or the fact-checker. Show at most one warning; pick the biggest risk.
 
 ## Output: `standard` mode
 
 **Prompt score: [overall]/5 · [level]**
+If fewer than 3 criteria apply, add to the score line:
+`(based on [N] areas)`
 
 **Weakest areas**
 1. **[Criterion name] ([score]/5).** What's missing, in one sentence. One tip.
    *Source: [lesson name](link)*
 2. Same for the next weakest. Add a third only if it scores 2 or lower.
+
+Never give a tip on a criterion that scored 4 or higher. A quick question
+gets one tip at most. Don't explain which criteria were n/a, and don't add
+paragraphs beyond this format: Bella wants it short.
 
 **Better version**
 The improved prompt in a code block. Don't invent facts: where a detail only
@@ -48,8 +74,8 @@ Then one line saying what changed.
 
 End with: **Send it as is, use the better version, or edit it?**
 
-If every criterion scores 4 or higher, say it's already strong, give one
-optional tip at most, skip the better version, and end with:
+If every criterion scores 4 or higher, say it's already strong in one line,
+skip the tips and the better version, and end with:
 **Ready to send as is.**
 
 ## Output: `details` mode
