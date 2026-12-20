@@ -1,12 +1,12 @@
 # Coach scoring rubric
 
-Version 0.1 · drafted 2026-12-19 · status: draft
+Version 0.2 · updated 2026-12-19 · status: draft
 
 The coach scores prompts against seven criteria drawn from Anthropic's AI Fluency
 framework (Delegation, Description, Discernment, Diligence). Every criterion links
 to the Anthropic lesson it comes from. The full source list, with the date each
 source was last checked, is in
-[coach/skills/coach/principles/sources.md](../coach/skills/coach/principles/sources.md).
+[principles/sources.md](principles/sources.md).
 
 ## How scoring works
 
@@ -15,8 +15,9 @@ source was last checked, is in
   A quick question isn't marked down for skipping steps it doesn't need.
 - **Overall score** = average of the criteria that apply, to one decimal.
 - **Level:** 1.0-1.9 Beginner · 2.0-2.9 Developing · 3.0-3.9 Solid · 4.0-4.5 Strong · 4.6-5.0 Expert
-- **Default output:** one line with the overall score, the level and one tip.
-  The full table appears only when I ask for "details".
+- **Default output (`/coach`):** the overall score and level, the 2-3 weakest
+  criteria with one tip each, and a better version of the prompt.
+  `/coach details` shows all 7 scores in a table instead, with no rewrite.
 - Grading is done by a separate grader, not the conversation answering the prompt.
   The grader sees the prompt plus a short summary of the session, so context I
   gave earlier still counts.

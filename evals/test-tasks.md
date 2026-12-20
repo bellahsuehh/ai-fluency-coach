@@ -9,7 +9,7 @@ tasks, because the coach is meant for any task. All healthcare details are
 
 ## How each task is run (planned)
 
-1. Score the "before" prompt with the [rubric](rubric.md).
+1. Score the "before" prompt with the [rubric](../coach/skills/coach/rubric.md).
 2. The coach suggests a rewrite (only because the test asks it to).
 3. Score the rewrite with the rubric. An independent grader scores both too,
    to check the scores agree.

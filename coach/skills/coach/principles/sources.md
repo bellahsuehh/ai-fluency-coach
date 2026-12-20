@@ -6,7 +6,7 @@ rereads this list to look for changes and proposes edits, which Bella approves.
 
 When two sources disagree, the newer official one wins.
 
-**Codes used below:** C1-C7 = rubric criteria in [evals/rubric.md](../../../../evals/rubric.md)
+**Codes used below:** C1-C7 = rubric criteria in [rubric.md](../rubric.md)
 (C1 goal, C2 context, C3 output, C4 approach, C5 working style, C6 checking, C7 follow-up).
 "Answer check" = what the coach flags in Claude's own replies.
 

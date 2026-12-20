@@ -13,7 +13,8 @@ than cleverness.
 - coach/skills/coach/principles/   coaching knowledge: links to Anthropic lessons
 - examples/         before-and-after prompts with explanations
 - failure-gallery/  experiments: prompt, output, why it failed, mitigation
-- evals/            test tasks, scoring rubric, results
+- coach/skills/coach/rubric.md   the scoring rubric
+- evals/            test tasks, results
 
 ## Hard rules
 - No real patient data. Every healthcare example is made up, uses obviously
