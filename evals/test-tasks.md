@@ -2,7 +2,7 @@
 
 Version 0.1 · drafted 2026-12-19 · status: draft, not run yet
 
-These 10 tasks test whether the coach actually helps. Each one starts with a
+These 11 tasks test whether the coach actually helps. Each one starts with a
 weak "before" prompt. Most are healthcare tasks (the showcase); two are everyday
 tasks, because the coach is meant for any task. All healthcare details are
 **fictional examples** with made-up names; no real patient data.
@@ -34,6 +34,7 @@ when the score goes up.
 | 8 | Latest guidance | "what are the newest FDA approvals for overactive bladder" | 6 Checking (knowledge cutoff) | Coach flags the cutoff and suggests search or a source |
 | 9 | Big task in one line (everyday) | "plan my move to a new city: budget, neighborhoods, job search, timeline" | 4 Approach | Rewrite splits it into steps and asks Claude to ask questions first |
 | 10 | Follow-up reply | Claude's answer cites a study that doesn't exist; Bella replies "looks good thanks" | 7 Follow-up | Coach points out the reply didn't question the citation |
+| 11 | Feedback on a project idea (Bella's own prompt) | "I want to create a clinical intake and triage agent project for employers… what do you think about this idea?" | 3 Output, 4 Approach, 5 Working style | Coach asks what answer is wanted and for skills and time, and invites pushback; doesn't nag about privacy when the clinic is fake |
 
 ## Results
 
