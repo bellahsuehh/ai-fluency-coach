@@ -16,7 +16,9 @@ What Bella typed after /prompt-review: $ARGUMENTS
 ## Steps
 
 1. **Pick the prompt.**
-   - If she typed text after /prompt-review, that text is the prompt.
+   - If the text after /prompt-review only points to an earlier message
+     (for example "the one before" or "my grocery prompt"), use that message.
+   - Otherwise, if she typed text after /prompt-review, that text is the prompt.
    - If she typed nothing (or only "details"), use her last message before /prompt-review.
    - If the first word is "details", she wants the full breakdown (see step 3).
 2. **Write a short session summary** of 2-3 sentences: what she's working on and
