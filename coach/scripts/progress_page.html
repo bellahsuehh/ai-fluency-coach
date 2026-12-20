@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fluency Coach: progress</title>
+<!-- Template for /coach-progress. progress.py fills in the numbers below;
+     all maths is done there. This page only draws them. -->
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff; --surface-2: #f6f6f4;
+    --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e6e6e6; --series-1: #257de0; --series-2: #f47230;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919; --surface-2: #232323;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #333333; --series-1: #338ced; --series-2: #e76624;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--surface-1); color: var(--text-primary);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh; padding: 32px 20px; }
+  main { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  .sub { color: var(--text-secondary); margin: 0 0 24px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin-bottom: 24px; }
+  .tile { background: var(--surface-2); border-radius: 10px; padding: 14px 16px; }
+  .tile .label { color: var(--text-secondary); font-size: 13px; }
+  .tile .value { font-size: 26px; font-weight: 600; }
+  .tile .note { color: var(--text-secondary); font-size: 13px; }
+  section { background: var(--surface-2); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+  .row { display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .row h2 { margin: 0; }
+  .toggle { display: inline-flex; border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; }
+  .toggle button { background: transparent; color: var(--text-primary); border: 0;
+    padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--series-1); color: #fff; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  svg text { fill: var(--text-secondary); font-size: 12px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+  .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+    vertical-align: -1px; margin-right: 6px; }
+  .key.line { height: 3px; border-radius: 2px; vertical-align: 3px; }
+  .key.dot { width: 10px; height: 10px; border-radius: 50%; background: transparent !important;
+    border: 2px solid var(--series-1); }
+  #tip { position: fixed; pointer-events: none; background: var(--text-primary);
+    color: var(--surface-1); padding: 6px 9px; border-radius: 6px; font-size: 13px;
+    display: none; white-space: nowrap; z-index: 5; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--text-secondary); }
+  table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+  a { color: var(--series-1); }
+  .foot { color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <h1>AI Fluency Coach: progress</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <div class="row">
+      <h2>Overall prompt score</h2>
+      <div class="toggle" role="group" aria-label="Show">
+        <button type="button" id="by-prompt" aria-pressed="true">Every prompt</button>
+        <button type="button" id="by-day" aria-pressed="false">Average per day</button>
+      </div>
+    </div>
+    <svg id="line" viewBox="0 0 780 300" role="img" aria-label="Overall score over time"></svg>
+    <div class="legend" id="line-legend"></div>
+    <details><summary>Show as a table</summary><table id="line-table"></table></details>
+  </section>
+
+  <section>
+    <h2>Each area: early vs recent</h2>
+    <svg id="bars" viewBox="0 0 780 300" role="img" aria-label="Average score per area, early and recent"></svg>
+    <div class="legend" id="bar-legend"></div>
+    <details><summary>Show as a table</summary><table id="bar-table"></table></details>
+  </section>
+
+  <section id="focus"></section>
+  <p class="foot" id="foot"></p>
+</main>
+<div id="tip"></div>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+const fmt = v => v == null ? "n/a" : v.toFixed(1);
+
+function el(name, attrs, parent, text) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function showTip(evt, text) {
+  tip.textContent = text; tip.style.display = "block";
+  tip.style.left = (evt.clientX + 12) + "px"; tip.style.top = (evt.clientY - 32) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function addRow(table, cells, head) {
+  const tr = document.createElement("tr");
+  cells.forEach(c => { const td = document.createElement(head ? "th" : "td"); td.textContent = c; tr.appendChild(td); });
+  table.appendChild(tr);
+}
+
+// Header and tiles
+document.getElementById("sub").textContent =
+  `${D.count} prompts scored over ${D.days} day(s), ${D.first_date} to ${D.last_date}. Made ${D.made}.`;
+const tiles = [["Average score", `${fmt(D.average)}/5`, D.level]];
+if (D.trend) {
+  const s = D.trend.change > 0 ? "+" : "";
+  tiles.push([`Change (first ${D.trend.size} vs last ${D.trend.size})`,
+              `${s}${D.trend.change.toFixed(1)}`, `${fmt(D.trend.early)} → ${fmt(D.trend.late)}`]);
+}
+tiles.push(["Prompts scored", String(D.count), `${D.days} day(s)`]);
+if (D.focus) tiles.push(["Focus next", D.focus.name, `weakest in ${D.focus.count} of last ${D.focus.of}`]);
+const tileBox = document.getElementById("tiles");
+tiles.forEach(([l, v, n]) => {
+  const t = document.createElement("div"); t.className = "tile";
+  [["label", l], ["value", v], ["note", n]].forEach(([c, x]) => {
+    const d = document.createElement("div"); d.className = c; d.textContent = x; t.appendChild(d);
+  });
+  tileBox.appendChild(t);
+});
+
+// Line chart: every prompt (dots + trend line) or one average per day
+const L = { w: 780, h: 300, l: 40, r: 16, t: 12, b: 36 };
+const yOf = v => L.t + (5 - v) / 4 * (L.h - L.t - L.b);   // scores 1-5
+
+function drawLine(mode) {
+  const svg = document.getElementById("line"); svg.textContent = "";
+  const pts = mode === "day"
+    ? D.daily.map(d => ({ label: d.date.slice(5), v: d.avg, tipText: `${d.date}: ${fmt(d.avg)} (${d.n} prompts)` }))
+    : D.prompts.map(p => ({ label: `#${p.n}`, v: p.overall, trend: p.trend,
+        tipText: `Prompt ${p.n} · ${p.date}: ${fmt(p.overall)} (trend ${fmt(p.trend)})` }));
+  const n = pts.length;
+  const xOf = i => L.l + (n === 1 ? (L.w - L.l - L.r) / 2 : i * (L.w - L.l - L.r) / (n - 1));
+  for (let v = 1; v <= 5; v++) {
+    el("line", { x1: L.l, x2: L.w - L.r, y1: yOf(v), y2: yOf(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: L.l - 10, y: yOf(v) + 4, "text-anchor": "end" }, svg, v);
+  }
+  const step = Math.max(1, Math.ceil(n / 8));
+  pts.forEach((p, i) => {
+    if (i % step === 0 || i === n - 1)
+      el("text", { x: xOf(i), y: L.h - 12, "text-anchor": "middle" }, svg, p.label);
+  });
+  const color = "var(--series-1)";
+  const series = mode === "day" ? pts.map(p => p.v) : pts.map(p => p.trend);
+  if (n > 1) {
+    el("polyline", { points: series.map((v, i) => `${xOf(i)},${yOf(v)}`).join(" "),
+      fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round",
+      "stroke-linecap": "round" }, svg);
+  }
+  pts.forEach((p, i) => {
+    el("circle", { cx: xOf(i), cy: yOf(p.v), r: mode === "day" ? 5 : 4,
+      fill: mode === "day" ? color : "var(--surface-2)", stroke: color, "stroke-width": 2 }, svg);
+    const hit = el("rect", { x: xOf(i) - 12, y: L.t, width: 24, height: L.h - L.t - L.b,
+      fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => showTip(e, p.tipText));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  document.getElementById("line-legend").innerHTML = "";
+  const lg = document.getElementById("line-legend");
+  const item = (cls, text) => { const s = document.createElement("span");
+    const k = document.createElement("span"); k.className = "key " + cls; k.style.background = "var(--series-1)";
+    s.appendChild(k); s.appendChild(document.createTextNode(text)); lg.appendChild(s); };
+  if (mode === "day") item("", "Average score that day");
+  else { item("dot", "One prompt"); item("line", `Trend (average of the last ${D.trend_window} prompts)`); }
+
+  const tb = document.getElementById("line-table"); tb.textContent = "";
+  if (mode === "day") {
+    addRow(tb, ["Day", "Average", "Prompts"], true);
+    D.daily.forEach(d => addRow(tb, [d.date, fmt(d.avg), d.n]));
+  } else {
+    addRow(tb, ["Prompt", "Date", "Score", "Trend"], true);
+    D.prompts.forEach(p => addRow(tb, [p.n, p.date, fmt(p.overall), fmt(p.trend)]));
+  }
+}
+const btnP = document.getElementById("by-prompt"), btnD = document.getElementById("by-day");
+btnP.addEventListener("click", () => { btnP.setAttribute("aria-pressed", "true"); btnD.setAttribute("aria-pressed", "false"); drawLine("prompt"); });
+btnD.addEventListener("click", () => { btnD.setAttribute("aria-pressed", "true"); btnP.setAttribute("aria-pressed", "false"); drawLine("day"); });
+drawLine("prompt");
+
+// Bar chart: each area, early vs recent (or overall average if no trend yet)
+(function drawBars() {
+  const svg = document.getElementById("bars");
+  const B = { w: 780, h: 300, l: 40, r: 16, t: 12, b: 36 };
+  const yB = v => B.t + (5 - v) / 5 * (B.h - B.t - B.b);
+  for (let v = 0; v <= 5; v++) {
+    el("line", { x1: B.l, x2: B.w - B.r, y1: yB(v), y2: yB(v), stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: B.l - 10, y: yB(v) + 4, "text-anchor": "end" }, svg, v);
+  }
+  const keys = D.trend ? [["early", "var(--series-2)", `First ${D.trend.size} prompts`],
+                          ["recent", "var(--series-1)", `Last ${D.trend.size} prompts`]]
+                       : [["average", "var(--series-1)", "Average so far"]];
+  const group = (B.w - B.l - B.r) / D.areas.length;
+  const bw = Math.min(28, (group - 16) / keys.length - 2);
+  D.areas.forEach((a, i) => {
+    const gx = B.l + i * group + group / 2;
+    el("text", { x: gx, y: B.h - 12, "text-anchor": "middle" }, svg, a.name);
+    keys.forEach(([k, color, label], j) => {
+      const v = a[k];
+      const x = gx - (keys.length * (bw + 2)) / 2 + j * (bw + 2);
+      if (v == null) {
+        el("text", { x: x + bw / 2, y: yB(0) - 6, "text-anchor": "middle" }, svg, "n/a");
+        return;
+      }
+      const y = yB(v), h = yB(0) - y, r = Math.min(4, h);
+      // bar with rounded top, square at the baseline
+      el("path", { d: `M${x},${yB(0)} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${yB(0)} Z`,
+        fill: color }, svg);
+      const hit = el("rect", { x: x - 1, y: B.t, width: bw + 2, height: B.h - B.t - B.b, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", e => showTip(e, `${a.name} · ${label}: ${fmt(v)}`));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+  });
+  const lg = document.getElementById("bar-legend");
+  keys.forEach(([, color, label]) => { const s = document.createElement("span");
+    const k = document.createElement("span"); k.className = "key"; k.style.background = color;
+    s.appendChild(k); s.appendChild(document.createTextNode(label)); lg.appendChild(s); });
+  const tb = document.getElementById("bar-table");
+  addRow(tb, ["Area", "Average", "Times scored"].concat(D.trend ? ["Early", "Recent"] : []), true);
+  D.areas.forEach(a => addRow(tb, [a.name, fmt(a.average), a.times].concat(D.trend ? [fmt(a.early), fmt(a.recent)] : [])));
+})();
+
+// Focus area and note
+const focus = document.getElementById("focus");
+if (D.focus) {
+  const h = document.createElement("h2"); h.textContent = "Focus next: " + D.focus.name; focus.appendChild(h);
+  const p = document.createElement("p"); p.style.margin = "0";
+  p.appendChild(document.createTextNode("Anthropic lesson: "));
+  const a = document.createElement("a"); a.href = D.focus.url; a.textContent = D.focus.lesson;
+  a.target = "_blank"; a.rel = "noopener"; p.appendChild(a); focus.appendChild(p);
+} else focus.remove();
+document.getElementById("foot").textContent = D.note;
+</script>
+</body>
+</html>

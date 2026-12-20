@@ -1,11 +1,11 @@
 ---
 name: coach-progress
-description: Show how my prompting scores have changed over time, from my private learning log, and save a shareable report (scores only, no prompt text).
+description: Show how my prompting scores have changed over time, from my private learning log. Saves a shareable report and opens a chart page (scores only, no prompt text).
 disable-model-invocation: true
 allowed-tools: Bash(python3 *)
 ---
 
-!`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/progress.py" "${CLAUDE_PLUGIN_DATA}"`
+!`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/progress.py" "${CLAUDE_PLUGIN_DATA}" --open`
 
 The output above comes from a script that did all the maths from Bella's
 learning log. It is the only source for this reply.
@@ -16,8 +16,9 @@ Write a short summary for Bella (under 120 words):
 2. One sentence on the change from early to recent prompts, if shown. Name the
    area that improved most and any that dropped, using the Early and Recent columns.
 3. One line: "Focus next: <area>", with the Anthropic lesson link exactly as given.
-4. One line: where the report was saved (the REPORT_SAVED path), and that it has
-   scores only, no prompt text.
+4. One line: the chart page opened in her browser (if CHARTS_OPENED is shown;
+   otherwise give the CHARTS_SAVED path to open), and the text report is at the
+   REPORT_SAVED path. Both have scores only, no prompt text.
 
 Rules:
 - Use only the numbers shown above, exactly as written. Don't calculate new ones.

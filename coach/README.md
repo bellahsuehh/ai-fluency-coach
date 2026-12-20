@@ -25,7 +25,10 @@ over time; Claude itself doesn't change.
   A script (`scripts/progress.py`) does the maths, because Claude can't reliably
   add up numbers in its head; Claude only puts the results into words. It also
   saves a shareable report (scores only, never prompt text) in the plugin's
-  private data folder, under `reports/`.
+  private data folder, under `reports/`: a text version and a chart page that
+  opens in the browser (score over time, by prompt or by day, and each area
+  early vs recent). The page's layout is `scripts/progress_page.html`; it only
+  draws the numbers the script worked out.
 
 ## Why `/prompt-review` and session scores can differ
 
@@ -53,4 +56,4 @@ trends over time. Both use the same rubric.
 - `skills/coach/`: the `/prompt-review` command (folder still named `coach`), the rubric, and the source list
 - `agents/`: helpers that work in their own separate session
 - `hooks/`: automatic scoring for session coaching
-- `scripts/`: the session coaching script, grader instructions, and progress script
+- `scripts/`: the session coaching script, grader instructions, and progress script with its chart page

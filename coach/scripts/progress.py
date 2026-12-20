@@ -10,11 +10,14 @@ prediction), so it only puts these results into words.
 
 Uses scores only. Prompt text in the log is never read into the output.
 
-Prints the numbers for Claude, and saves a shareable report (scores and
-trends only) to <data_dir>/reports/progress-report-<date>.md.
+Prints the numbers for Claude, and saves two shareable reports (scores and
+trends only) in <data_dir>/reports/: progress-report-<date>.md (text) and
+progress-report-<date>.html (charts, opened in the browser on a Mac).
+The chart page's layout is in progress_page.html; the numbers come from here.
 """
 import json
 import os
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime
@@ -22,6 +25,7 @@ from pathlib import Path
 
 WINDOW = 10        # compare the first 10 prompts with the last 10
 MIN_TREND = 4      # need at least this many prompts to show any change
+TREND_LINE = 5     # the chart's trend line averages the last 5 prompts
 
 AREAS = [  # (key in the log, name, Anthropic lesson for that area)
     ("goal", "Goal", "A closer look at Delegation",
@@ -40,6 +44,11 @@ AREAS = [  # (key in the log, name, Anthropic lesson for that area)
      "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop"),
 ]
 NAME = {k: n for k, n, _, _ in AREAS}
+NOTE = ("Each prompt was scored automatically in the background by a separate Claude "
+        "(Sonnet) helper, using a 7-area rubric based on Anthropic's AI Fluency courses. "
+        "Areas a prompt didn't need are left out (n/a). These are self-tracked practice "
+        "scores, not an official assessment. Prompt text is kept private and is not in "
+        "this report.")
 LESSON = {k: (t, u) for k, _, t, u in AREAS}
 
 
@@ -99,7 +108,7 @@ def summarize(entries):
     s = {"count": n}
     if not n:
         return s
-    dates = sorted({e["time"][:10] for e in entries if e["time"]})
+    dates = sorted({local_date(e["time"]) for e in entries if e["time"]})
     s["first_date"], s["last_date"], s["days"] = dates[0], dates[-1], len(dates)
     s["average"] = avg(e["overall"] for e in entries)
 
@@ -175,25 +184,73 @@ def report(s):
         L += ["", "## Focus next", "",
               f"**{NAME[s['focus']]}** (weakest in {c} of the last {of} prompts). "
               f"Anthropic lesson: [{title}]({url})"]
-    L += ["", "## How these scores are made", "",
-          "Each prompt was scored automatically in the background by a separate Claude "
-          "(Sonnet) helper, using a 7-area rubric based on Anthropic's AI Fluency courses. "
-          "Areas a prompt didn't need are left out (n/a). These are self-tracked practice "
-          "scores, not an official assessment. Prompt text is kept private and is not in "
-          "this report.", ""]
+    L += ["", "## How these scores are made", "", NOTE, ""]
     return "\n".join(L)
 
 
+def local_date(t):
+    """The day a prompt was sent, in this computer's time zone."""
+    try:
+        return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%d")
+    except ValueError:
+        return t[:10]
+
+
+def chart_data(entries, s):
+    """Everything the chart page draws, already calculated."""
+    prompts = []
+    for i, e in enumerate(entries):
+        window = entries[max(0, i - TREND_LINE + 1):i + 1]
+        prompts.append({"n": i + 1, "date": local_date(e["time"]), "overall": e["overall"],
+                        "trend": avg(w["overall"] for w in window)})
+    days = {}
+    for p in prompts:
+        days.setdefault(p["date"], []).append(p["overall"])
+    areas = []
+    for key, name, *_ in AREAS:
+        a, c = s["areas"][key]
+        row = {"name": name, "average": a, "times": c}
+        if s.get("trend"):
+            row["early"], row["recent"] = s["area_trend"][key]
+        areas.append(row)
+    d = {"count": s["count"], "days": s["days"], "first_date": s["first_date"],
+         "last_date": s["last_date"], "average": s["average"], "level": level(s["average"]),
+         "trend": s.get("trend"), "trend_window": TREND_LINE, "prompts": prompts,
+         "daily": [{"date": k, "avg": avg(v), "n": len(v)} for k, v in sorted(days.items())],
+         "areas": areas, "made": datetime.now().strftime("%Y-%m-%d"),
+         "note": NOTE}
+    if s.get("focus"):
+        title, url = LESSON[s["focus"]]
+        c, of = s["focus_count"]
+        d["focus"] = {"name": NAME[s["focus"]], "lesson": title, "url": url, "count": c, "of": of}
+    return d
+
+
+def chart_page(data):
+    template = (Path(__file__).resolve().parent / "progress_page.html").read_text()
+    # "</" is escaped so the numbers can never end the page's data block early.
+    return template.replace("__DATA__", json.dumps(data).replace("</", "<\\/"))
+
+
 def main():
-    base = data_dir(sys.argv[1] if len(sys.argv) > 1 else None)
-    s = summarize(load(base / "learning-log.jsonl"))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    base = data_dir(args[0] if args else None)
+    entries = load(base / "learning-log.jsonl")
+    s = summarize(entries)
     text = report(s)
     if s["count"]:
         out = base / "reports"
         out.mkdir(parents=True, exist_ok=True)
-        path = out / f"progress-report-{datetime.now().strftime('%Y-%m-%d')}.md"
-        path.write_text(text)
-        print(f"REPORT_SAVED: {path}\n")
+        stem = out / f"progress-report-{datetime.now().strftime('%Y-%m-%d')}"
+        md, html = stem.with_suffix(".md"), stem.with_suffix(".html")
+        md.write_text(text)
+        html.write_text(chart_page(chart_data(entries, s)))
+        print(f"REPORT_SAVED: {md}")
+        print(f"CHARTS_SAVED: {html}")
+        if "--open" in sys.argv and sys.platform == "darwin":
+            subprocess.run(["open", str(html)], check=False)
+            print("CHARTS_OPENED: yes")
+        print()
     print(text)
 
 
