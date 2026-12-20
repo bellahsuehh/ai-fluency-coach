@@ -1,23 +1,23 @@
 ---
-name: coach
-description: Score one of my prompts with the coaching rubric, show the weakest areas, and suggest a better version. Only runs when I type /coach.
+name: prompt-review
+description: Score one of my prompts with the coaching rubric, show the weakest areas, and suggest a better version. Only runs when I type /prompt-review.
 disable-model-invocation: true
 argument-hint: "[details] [prompt text, or leave empty for my last prompt]"
 ---
 
-# /coach
+# /prompt-review
 
 Bella wants feedback on one prompt. The grading happens in a separate helper
 (the `coach-grader` subagent), so the long rubric stays out of this chat and
 the score isn't swayed by the conversation.
 
-What Bella typed after /coach: $ARGUMENTS
+What Bella typed after /prompt-review: $ARGUMENTS
 
 ## Steps
 
 1. **Pick the prompt.**
-   - If she typed text after /coach, that text is the prompt.
-   - If she typed nothing (or only "details"), use her last message before /coach.
+   - If she typed text after /prompt-review, that text is the prompt.
+   - If she typed nothing (or only "details"), use her last message before /prompt-review.
    - If the first word is "details", she wants the full breakdown (see step 3).
 2. **Write a short session summary** of 2-3 sentences: what she's working on and
    any context she gave earlier that the prompt relies on. If she has replied

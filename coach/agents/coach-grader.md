@@ -1,6 +1,6 @@
 ---
 name: coach-grader
-description: Grades one prompt with the AI Fluency Coach rubric. Used by /coach; don't use it for anything else.
+description: Grades one prompt with the AI Fluency Coach rubric. Used by /prompt-review; don't use it for anything else.
 tools: Read
 ---
 

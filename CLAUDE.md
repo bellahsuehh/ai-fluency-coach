@@ -7,7 +7,7 @@ This is a public portfolio project by a non-engineer, so clarity matters more
 than cleverness.
 
 ## Folders
-- coach/            the plugin: Coach output style, /coach skill,
+- coach/            the plugin: /prompt-review skill,
                     /coach-on and /coach-off, prompt-watcher hook,
                     prompt-tester and fact-checker subagents
 - coach/skills/coach/principles/   coaching knowledge: links to Anthropic lessons
