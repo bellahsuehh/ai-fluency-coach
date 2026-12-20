@@ -1,0 +1,14 @@
+{
+  "name": "ai-fluency",
+  "description": "The AI Fluency Coach plugin for Claude Code",
+  "owner": {
+    "name": "Bella"
+  },
+  "plugins": [
+    {
+      "name": "ai-fluency-coach",
+      "source": "./coach",
+      "description": "Scores my prompts with a rubric based on Anthropic's AI Fluency lessons, points out the weakest areas, and suggests a better version."
+    }
+  ]
+}

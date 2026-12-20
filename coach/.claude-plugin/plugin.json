@@ -1,0 +1,9 @@
+{
+  "name": "ai-fluency-coach",
+  "version": "0.1.0",
+  "description": "Scores my prompts with a rubric based on Anthropic's AI Fluency lessons, points out the weakest areas, and suggests a better version.",
+  "author": {
+    "name": "Bella"
+  },
+  "license": "CC-BY-NC-SA-4.0"
+}
