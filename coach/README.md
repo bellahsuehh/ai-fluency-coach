@@ -8,23 +8,43 @@ over time; Claude itself doesn't change.
 
 ## What works now
 
-- **`/ai-fluency-coach:coach [prompt]`**: scores a prompt before I send it,
+- **`/ai-fluency-coach:prompt-review [prompt]`**: scores a prompt before I send it,
   without running it. With no prompt, it scores my last message. Add `details`
   for all 7 scores. The grading happens in a separate helper
   (`agents/coach-grader.md`), so only the short result appears in my chat.
 
+- **`/ai-fluency-coach:coach-on`** and **`coach-off`**: session coaching. While
+  it's on, each prompt gets a one-line score under Claude's answer, graded in
+  the background by a separate helper, and saved to a private learning log on
+  my computer. Type your first prompt right after `/coach-on` to turn it on
+  and get that prompt answered and scored in one step. See `hooks/README.md`.
+
+## Why `/prompt-review` and session scores can differ
+
+The two ways of grading see different things, so the same prompt can get a
+slightly different score:
+
+| | `/prompt-review` | Session coaching |
+|---|---|---|
+| Grader model | My default model (currently Opus) | Sonnet (faster, uses less of my usage limit) |
+| Background it gets | A 2-3 sentence summary of the chat, written by the main Claude | My last 3 prompts only, because the hook runs before Claude has replied |
+| Sees Claude's answers | Through the summary | No, so the follow-up area is usually n/a |
+| Output | Weakest areas, tips, better version | One score line; details saved to my learning log |
+
+Use `/prompt-review` when the exact score matters. Session scores are for spotting
+trends over time. Both use the same rubric.
+
 ## Coming next
 
-- **Coach output style**: turns coaching on for a whole session, with a small
-  score next to each prompt and a private record of my progress.
-- **Prompt-watcher hook** (`/coach-on`, `/coach-off`): scores each prompt
-  automatically while coaching is on.
+- **Progress summary**: reads the learning log and shows how my scores change
+  over time.
 - **prompt-tester** helper: runs an original and a rewritten prompt side by side.
 - **fact-checker** helper: checks Claude's answers for invented facts.
 
 ## Files
 
 - `.claude-plugin/plugin.json`: the plugin's name and description
-- `skills/coach/`: the `/coach` command, the rubric, and the source list
+- `skills/coach/`: the `/prompt-review` command (folder still named `coach`), the rubric, and the source list
 - `agents/`: helpers that work in their own separate session
-- `hooks/`: automatic checks (coming soon)
+- `hooks/`: automatic scoring for session coaching
+- `scripts/`: the session coaching script and grader instructions

@@ -15,9 +15,11 @@ source was last checked, is in
   A quick question isn't marked down for skipping steps it doesn't need.
 - **Overall score** = average of the criteria that apply, to one decimal.
 - **Level:** 1.0-1.9 Beginner · 2.0-2.9 Developing · 3.0-3.9 Solid · 4.0-4.5 Strong · 4.6-5.0 Expert
-- **Default output (`/coach`):** the overall score and level, the 2-3 weakest
+- **Default output (`/prompt-review`):** the overall score and level, the 2-3 weakest
   criteria with one tip each, and a better version of the prompt.
-  `/coach details` shows all 7 scores in a table instead, with no rewrite.
+  `/prompt-review details` shows all 7 scores in a table instead, with no rewrite.
+- `/prompt-review` and session coaching grade with different models and different
+  background, so their scores can differ slightly; see the plugin's README.md.
 - Grading is done by a separate grader, not the conversation answering the prompt.
   The grader sees the prompt plus a short summary of the session, so context I
   gave earlier still counts.
