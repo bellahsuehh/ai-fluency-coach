@@ -37,4 +37,5 @@ when the score goes up.
 
 ## Results
 
-Not run yet. Planned for Jan 11-24, 2027.
+- [2026-12-19: tasks 1-2](results/2026-12-19-first-tests.md)
+- [2026-12-20: all 10 tasks](results/2026-12-20-all-tasks.md)
