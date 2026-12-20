@@ -19,6 +19,14 @@ over time; Claude itself doesn't change.
   my computer. Type your first prompt right after `/coach-on` to turn it on
   and get that prompt answered and scored in one step. See `hooks/README.md`.
 
+- **`/ai-fluency-coach:coach-progress`**: shows how my scores change over time
+  (first 10 vs last 10 prompts, each area's average, the area that's most often
+  weakest) and one area to focus on next, linked to the Anthropic lesson for it.
+  A script (`scripts/progress.py`) does the maths, because Claude can't reliably
+  add up numbers in its head; Claude only puts the results into words. It also
+  saves a shareable report (scores only, never prompt text) in the plugin's
+  private data folder, under `reports/`.
+
 ## Why `/prompt-review` and session scores can differ
 
 The two ways of grading see different things, so the same prompt can get a
@@ -36,8 +44,6 @@ trends over time. Both use the same rubric.
 
 ## Coming next
 
-- **Progress summary**: reads the learning log and shows how my scores change
-  over time.
 - **prompt-tester** helper: runs an original and a rewritten prompt side by side.
 - **fact-checker** helper: checks Claude's answers for invented facts.
 
@@ -47,4 +53,4 @@ trends over time. Both use the same rubric.
 - `skills/coach/`: the `/prompt-review` command (folder still named `coach`), the rubric, and the source list
 - `agents/`: helpers that work in their own separate session
 - `hooks/`: automatic scoring for session coaching
-- `scripts/`: the session coaching script and grader instructions
+- `scripts/`: the session coaching script, grader instructions, and progress script
