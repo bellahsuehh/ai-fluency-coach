@@ -94,10 +94,6 @@ summary is for skimming; the raw log is the evidence.
 It would run a weak and a strong prompt and compare answers. Once the coach
 worked, I realized I didn't need it day to day.
 
-**Failure gallery: dropped** (2026-12-20)
-A collection of examples where Claude goes wrong.
-<!-- BELLA: add your reason in your own words -->
-
 **Fact-checker: maybe later** (2026-12-20)
 A checker built on Claude shares Claude's limits, so it would only add value
 if it searched the web for sources. I left it for a later version rather than
