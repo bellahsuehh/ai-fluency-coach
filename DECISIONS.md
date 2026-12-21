@@ -1,0 +1,104 @@
+# Design decisions
+
+The main choices I made while building the AI Fluency Coach, and why. Dates
+are when I decided. Some ideas were dropped, and I've kept those here too,
+because cutting things was part of the work.
+
+## What it is
+
+**A Claude Code plugin, not just a set of instructions** (2026-12-17)
+I wanted something I could turn on and off and that works on its own while I
+work, more like an agent than a document. A plugin can bundle commands,
+helper sessions, hooks and scripts together and be installed with one command.
+
+**Claude Code only** (2026-12-20)
+Session scoring and progress tracking depend on hooks and scripts running on
+my computer. Regular Claude chats don't run those, so a chat version would
+have been a weaker copy. I chose one version that works fully over two
+versions where one half-works.
+
+**Healthcare as the showcase, with made-up data only** (2026-12-17)
+Healthcare is my background and the field I want to work in. It's also where
+a confident wrong answer matters most. Every example is fictional, and one
+test checks that the coach flags pasted patient details before anything else.
+
+## Where the coaching comes from
+
+**Principles come only from Anthropic's official lessons, docs and blog**
+(2026-12-19)
+I didn't want the coach to grade people on my opinions. Anthropic's AI
+Fluency courses and docs are the standard, every rule links to its lesson, and
+when two sources disagree the newer official one wins. I don't copy course
+text; I link to it.
+
+**Every score level is described, not just 1 and 5** (2026-12-19)
+In an early test, a separate grader and I scored the same prompt and matched
+on 4 of 6 areas. After I wrote out what each level from 1 to 5 looks like,
+we matched on 6 of 6. One prompt isn't proof, but it showed vague middle
+scores cause disagreement.
+
+**License: CC BY-NC-SA 4.0** (2026-12-19)
+The rubric builds on *AI Fluency: Framework and Foundations*, which uses this
+license. Using the same one respects its share-alike terms.
+
+## How it works
+
+**Grading happens in a separate helper** (2026-12-19)
+The rubric is long. If the main chat did the grading, it would fill up
+Claude's working memory and the grader could be swayed by the conversation.
+A helper session grades and sends back only a short result. Because a helper
+can't see the chat, it gets a 2-3 sentence summary so context I gave earlier
+still counts.
+
+**Session mode shows a small score, not a critique** (2026-12-19)
+A full critique on every prompt would be overkill and I'd stop reading it.
+Session mode shows one line under each answer and saves the score. The main
+point is tracking progress over time. If I want detail, I run
+`/prompt-review`.
+
+**A faster model for session scores** (2026-12-20)
+Session scores use Sonnet in the background, so they're quick and use less of
+my usage limit. `/prompt-review` uses my default model for when the exact
+score matters. The README explains why the two can differ.
+
+**A script does the maths** (2026-12-20)
+Claude predicts text; it doesn't calculate. `progress.py` computes averages
+and changes, and Claude only explains the results.
+
+**The learning log stays private** (2026-12-20)
+It stores my prompt text, so it lives in Claude Code's private data folder on
+my computer, never in the repo. Progress reports contain scores only.
+
+**Updates need my approval** (2026-12-20)
+Anthropic adds and changes lessons, so the coach needs to keep up. But I
+didn't want it rewriting itself. `/coach-update` checks the sources, proposes
+one change at a time, and changes nothing until I say yes. Every decision goes
+in a public update log. It's a maintenance tool, so it stays in this repo and
+isn't installed with the plugin.
+
+## How I tested it
+
+**Tests check behavior, and include traps** (2026-12-19)
+I wrote what "pass" means before running each test. Some tests check that the
+coach does *less*: stays brief on a quick question and doesn't over-correct a
+prompt that's already strong. A coach that always finds something to fix
+isn't useful.
+
+**Every test starts fresh, and raw output is kept** (2026-12-20)
+Each test ran in a cleared session so earlier chat couldn't leak in. The
+summary is for skimming; the raw log is the evidence.
+
+## What I cut
+
+**Side-by-side prompt tester: removed** (2026-12-20)
+It would run a weak and a strong prompt and compare answers. Once the coach
+worked, I realized I didn't need it day to day.
+
+**Failure gallery: dropped** (2026-12-20)
+A collection of examples where Claude goes wrong.
+<!-- BELLA: add your reason in your own words -->
+
+**Fact-checker: maybe later** (2026-12-20)
+A checker built on Claude shares Claude's limits, so it would only add value
+if it searched the web for sources. I left it for a later version rather than
+ship something that sounds safer than it is.
