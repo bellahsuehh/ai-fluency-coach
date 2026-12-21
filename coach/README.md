@@ -6,6 +6,12 @@ weakest areas with a tip and a link to the lesson behind it, and suggests a
 better version. It's a learning project: its instructions and records improve
 over time; Claude itself doesn't change.
 
+## Where it works
+
+Claude Code only (Terminal, the desktop app's Code tab, or VS Code). Session
+scores and progress tracking rely on hooks and scripts that run on my
+computer, which regular Claude chats don't support.
+
 ## What works now
 
 - **`/ai-fluency-coach:prompt-review [prompt]`**: scores a prompt before I send it,
