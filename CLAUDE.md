@@ -12,7 +12,6 @@ than cleverness.
                     prompt-tester and fact-checker subagents
 - coach/skills/coach/principles/   coaching knowledge: links to Anthropic lessons
 - examples/         before-and-after prompts with explanations
-- failure-gallery/  experiments: prompt, output, why it failed, mitigation
 - coach/skills/coach/rubric.md   the scoring rubric
 - evals/            test tasks, results
 
@@ -38,6 +37,6 @@ than cleverness.
   build rules don't mix with the coach's behavior.
 
 ## Experiments and evals
-- Every failure gallery entry and eval run records the date, the Claude model,
+- Every eval run records the date, the Claude model,
   and where it was run (Claude Code or the Claude app).
 - Record results as they happened, including surprises and failures.

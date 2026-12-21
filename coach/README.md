@@ -45,10 +45,9 @@ slightly different score:
 Use `/prompt-review` when the exact score matters. Session scores are for spotting
 trends over time. Both use the same rubric.
 
-## Coming next
+## Maybe later
 
-- **prompt-tester** helper: runs an original and a rewritten prompt side by side.
-- **fact-checker** helper: checks Claude's answers for invented facts.
+- **fact-checker** helper: would check Claude's answers for invented facts. On hold, because a checker shares Claude's limits unless it searches the web.
 
 ## Files
 
