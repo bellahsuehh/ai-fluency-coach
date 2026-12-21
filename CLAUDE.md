@@ -9,7 +9,7 @@ than cleverness.
 ## Folders
 - coach/            the plugin: /prompt-review skill,
                     /coach-on and /coach-off, prompt-watcher hook,
-                    prompt-tester and fact-checker subagents
+                    /coach-progress, coach-grader subagent
 - coach/skills/coach/principles/   coaching knowledge: links to Anthropic lessons
 - examples/         before-and-after prompts with explanations
 - coach/skills/coach/rubric.md   the scoring rubric
