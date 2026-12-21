@@ -45,6 +45,18 @@ slightly different score:
 Use `/prompt-review` when the exact score matters. Session scores are for spotting
 trends over time. Both use the same rubric.
 
+## Keeping it current
+
+The coach's principles come only from Anthropic's official lessons, docs and
+blog. To keep up as those change, I run `/coach-update` in the project folder
+(it's a tool for maintaining the coach, so it isn't part of the plugin). A
+script checks each source in `skills/coach/principles/sources.md` for changes
+and new lessons or posts. Claude then proposes edits one at a time, and
+nothing changes until I approve it. Every decision goes in
+`skills/coach/principles/update-log.md`. If the rubric or grader changes, it
+lists which test tasks to rerun. The script can't see content that only loads
+in a browser, such as course videos.
+
 ## Maybe later
 
 - **fact-checker** helper: would check Claude's answers for invented facts. On hold, because a checker shares Claude's limits unless it searches the web.

@@ -67,7 +67,7 @@ When two sources disagree, the newer official one wins.
 | Source | Used for | Last checked |
 |---|---|---|
 | [Best practices for prompt engineering](https://claude.com/resources/articles/best-practices-for-prompt-engineering) (Nov 10, 2025) | C2, C3, C6 (let Claude say when it's unsure) | 2026-12-19 |
-| [The new rules of context engineering for Claude 5 generation models](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (Jul 24, 2026) | Building the coach itself (lean context, progressive disclosure) | 2026-12-19 |
+| [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) (Jul 24, 2026) | Building the coach itself (lean context, progressive disclosure) | 2026-12-19 |
 
 ## Credit
 

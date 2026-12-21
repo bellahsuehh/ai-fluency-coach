@@ -14,6 +14,9 @@ than cleverness.
 - examples/         before-and-after prompts with explanations
 - coach/skills/coach/rubric.md   the scoring rubric
 - evals/            test tasks, results
+- .claude/skills/coach-update/   /coach-update: checks Anthropic's sources
+                    for changes and proposes coach edits for Bella to
+                    approve (works only in this folder, not in the plugin)
 
 ## Hard rules
 - No real patient data. Every healthcare example is made up, uses obviously

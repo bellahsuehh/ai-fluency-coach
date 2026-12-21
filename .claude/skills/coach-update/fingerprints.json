@@ -1,0 +1,198 @@
+{
+  "saved": "2026-12-20",
+  "pages": {
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework": {
+      "fingerprint": "4096d81b89364362",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation": {
+      "fingerprint": "1c5bdeedb90064b9",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description": {
+      "fingerprint": "04e65ad7073188cf",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques": {
+      "fingerprint": "e4000d51737db2c1",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment": {
+      "fingerprint": "c08bb8fe4478cb11",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop": {
+      "fingerprint": "bacbd0b6b9211325",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence": {
+      "fingerprint": "8335be872df0e391",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations": {
+      "fingerprint": "13797f3fcc9a4dda",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character": {
+      "fingerprint": "9001d2a50944e044",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction": {
+      "fingerprint": "dd6a9d3f34b70301",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge": {
+      "fingerprint": "a8ec5ae39ba3e705",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory": {
+      "fingerprint": "fe5a06f346367dd4",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability": {
+      "fingerprint": "25b9a8651a53a8d5",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide": {
+      "fingerprint": "b2985d3b3e73a379",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-for-builders/delegation-the-builder-s-toolkit": {
+      "fingerprint": "1298f3a47138f9b8",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-for-builders/description-building-great-things": {
+      "fingerprint": "e7e0792e0ed40e7a",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-for-builders/discernment-for-code": {
+      "fingerprint": "cd342a6b8c81fc77",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/courses/ai-fluency-for-builders/stand-behind-what-you-build": {
+      "fingerprint": "eb4e914d55e436ba",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/tutorials/the-ai-fluency-index": {
+      "fingerprint": "5ccee04c656433ce",
+      "checked": "2026-12-20"
+    },
+    "https://academy.claude.com/tutorials/the-4-ds-of-ai-fluency-behavioral-indicators": {
+      "fingerprint": "729d9f491ff39b15",
+      "checked": "2026-12-20"
+    },
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices": {
+      "fingerprint": "636b30776eab9425",
+      "checked": "2026-12-20"
+    },
+    "https://code.claude.com/docs/en/best-practices": {
+      "fingerprint": "a63cb7b290417a6a",
+      "checked": "2026-12-20"
+    },
+    "https://claude.com/resources/articles/best-practices-for-prompt-engineering": {
+      "fingerprint": "eef1fdc3bc325f83",
+      "checked": "2026-12-20"
+    }
+  },
+  "lists": {
+    "https://academy.claude.com/courses/ai-fluency-framework-foundations": [
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/introduction-to-ai-fluency",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/generative-ai-fundamentals",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/project-planning-and-delegation",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/conclusion",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/certificate-of-completion",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/additional-activities",
+      "https://academy.claude.com/courses/ai-fluency-framework-foundations/badge"
+    ],
+    "https://academy.claude.com/courses/ai-capabilities-and-limitations": [
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-31vzkl2dgi907",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-q7hdjm9twcbt",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/try-it-out-y02xgkpa6wa7",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/next-steps",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/course-quiz",
+      "https://academy.claude.com/courses/ai-capabilities-and-limitations/badge"
+    ],
+    "https://academy.claude.com/courses/ai-fluency-for-builders": [
+      "https://academy.claude.com/courses/ai-fluency-for-builders/ai-fluency-for-builders",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/delegation-the-builder-s-toolkit",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/discernment-for-code",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/stand-behind-what-you-build",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/the-4d-framework",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/ai-capabilities-and-limitations",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/description-building-great-things",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/discernment-for-user-experience",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/closure-looking-forward",
+      "https://academy.claude.com/courses/ai-fluency-for-builders/course-quiz"
+    ],
+    "https://claude.com/resources/articles/rss.xml": [
+      "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+      "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture",
+      "https://claude.com/resources/articles/morgan-stanley-works-with-claude",
+      "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+      "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "https://claude.com/resources/articles/how-t-mobile-uses-claude",
+      "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "https://claude.com/resources/articles/talk-instead-of-type",
+      "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+      "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+      "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+      "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+      "https://claude.com/resources/articles/salesforce-in-claude",
+      "https://claude.com/resources/articles/introducing-reseller-program",
+      "https://claude.com/resources/articles/make-widgets",
+      "https://claude.com/resources/articles/auto-model-router",
+      "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+      "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "https://claude.com/resources/articles/async-tools",
+      "https://claude.com/resources/articles/explore-artifacts",
+      "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+      "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+      "https://claude.com/resources/articles/intuit-quickbooks-in-claude",
+      "https://claude.com/resources/articles/workload-authorization-grant",
+      "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+      "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+      "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+      "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+      "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+      "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+      "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+      "https://claude.com/resources/articles/install-as-app",
+      "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
+      "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+      "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+      "https://claude.com/resources/articles/introducing-claude-ship",
+      "https://claude.com/resources/articles/linked-billing-on-claude-platform",
+      "https://claude.com/resources/articles/building-always-on-agents",
+      "https://claude.com/resources/articles/claude-tag-guide-for-startups",
+      "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+      "https://claude.com/resources/articles/j-crew-style-advisor-with-claude",
+      "https://claude.com/resources/articles/claude-for-manufacturing",
+      "https://claude.com/resources/articles/claude-meetings",
+      "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "https://claude.com/resources/articles/interactive-connectors-full-tool",
+      "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors",
+      "https://claude.com/resources/articles/sheets-whiteboards-data"
+    ]
+  }
+}
