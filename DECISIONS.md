@@ -69,9 +69,12 @@ score matters. The README explains why the two can differ.
 Claude predicts text; it doesn't calculate. `progress.py` computes averages
 and changes, and Claude only explains the results.
 
-**The learning log stays private** (2026-12-20)
-It stores my prompt text, so it lives in Claude Code's private data folder on
-my computer, never in the repo. Progress reports contain scores only.
+**The learning log keeps scores, not prompts** (2026-12-21)
+It lives in Claude Code's private data folder on my computer, never in the
+repo. At first it also saved each prompt's text. After a review I stopped
+that: progress only needs scores, and a prompt could contain private details.
+The grader still sees my last few prompts as background, but a prompt flagged
+as private, or one that couldn't be graded, is replaced with a placeholder.
 
 **Updates need my approval** (2026-12-20)
 Anthropic adds and changes lessons, so the coach needs to keep up. But I

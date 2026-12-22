@@ -116,8 +116,6 @@ def start():
     earlier = []
     if history.exists():
         earlier = [json.loads(l)["prompt"] for l in history.read_text().splitlines() if l.strip()]
-    with history.open("a") as f:
-        f.write(json.dumps({"prompt": prompt}) + "\n")
 
     job_id = str(time.time())
     write_json(sdir / "pending.json", {"id": job_id, "shown": False})
@@ -127,8 +125,11 @@ def start():
     instructions = (root / "scripts" / "session_grader_instructions.md").read_text()
     context = "\n\n".join(f"Earlier prompt {i + 1}:\n{p}" for i, p in
                           enumerate(earlier[-CONTEXT_PROMPTS:])) or "(none)"
-    task = (f"# Rubric\n\n{rubric}\n\n# Earlier prompts (background only)\n\n{context}"
-            f"\n\n# Prompt to grade\n\n{prompt}\n")
+    # The prompt is wrapped in tags so the grader treats it as text to judge,
+    # not as instructions (see session_grader_instructions.md).
+    task = (f"# Rubric\n\n{rubric}\n\n# Earlier prompts (background only)\n\n"
+            f"<earlier_prompts>\n{context}\n</earlier_prompts>"
+            f"\n\n# Prompt to grade\n\n<prompt_to_grade>\n{prompt}\n</prompt_to_grade>\n")
 
     result = {"id": job_id}
     claude = find_claude()
@@ -156,9 +157,22 @@ def start():
             result["error"] = f"Grading failed: {type(e).__name__}: {e}"[:300]
 
     write_json(result_path(sdir, job_id), result)
+
+    # Keep this prompt as background for grading the next ones, unless it may
+    # hold private details. If grading failed we can't tell, so hide it too.
+    if "error" in result:
+        kept = "(prompt not kept: grading failed)"
+    elif result.get("privacy"):
+        kept = "(prompt not kept: it contained private details)"
+    else:
+        kept = prompt
+    with history.open("a") as f:
+        f.write(json.dumps({"prompt": kept}) + "\n")
+
+    # The learning log keeps scores only, never the prompt's text.
     if "error" not in result:
         entry = {"time": datetime.now(timezone.utc).isoformat(), "session": sid,
-                 "grader_model": GRADER_MODEL, "prompt": prompt}
+                 "grader_model": GRADER_MODEL}
         entry.update({k: result.get(k) for k in
                       ("overall", "level", "scores", "weakest", "tip", "privacy")})
         with (base / "learning-log.jsonl").open("a") as f:

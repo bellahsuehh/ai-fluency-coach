@@ -15,6 +15,9 @@ moments, so the coach scores every prompt even in a long chat.
 - **When Claude finishes** (`Stop`): backup. If the score couldn't be shown in
   the answer, it shows as a Claude Code notice instead.
 
-Scores and prompts are saved to a private learning log in Claude Code's plugin
-data folder on my computer (`~/.claude/plugins/data/...`), never in this repo.
+Scores are saved to a private learning log in Claude Code's plugin data folder
+on my computer (`~/.claude/plugins/data/...`), never in this repo. The log
+keeps scores only, not the prompt's text. The last few prompts of a session
+are kept as background for the grader, except prompts with private details
+(or ones that couldn't be graded), which are replaced with a placeholder.
 The script is `scripts/session_coach.py`.
