@@ -1,20 +1,24 @@
 # Design decisions
 
-The main choices I made while building the AI Fluency Coach, and why. Dates
-are when I decided. Some ideas were dropped, and I've kept those here too,
+The main choices I made while building the AI Fluency Coach, and why. The dates
+show when I decided. Some ideas were dropped, and I've kept those here too,
 because cutting things was part of the work.
 
 ## What it is
 
-**A Claude Code plugin, not just a set of instructions** (2026-12-17)
-I wanted something I could turn on and off and that works on its own while I
-work, more like an agent than a document. A plugin can bundle commands,
-helper sessions, hooks and scripts together and be installed with one command.
+**A coach that works alongside me, not a one-time check** (2026-12-17)
+My goal was to get better at working with AI through my real, everyday work,
+not practice exercises. I wanted a coach I could switch on for a session,
+that would point out the same habits again and again until they stuck, and
+that would show me over time whether I was actually improving. A set of
+instructions can only review a prompt when I ask. A Claude Code plugin let
+me build the rest: scoring while I work, a private log, and a progress
+report.
 
 **Claude Code only** (2026-12-20)
 Session scoring and progress tracking depend on hooks and scripts running on
 my computer. Regular Claude chats don't run those, so a chat version would
-have been a weaker copy. I chose one version that works fully over two
+have been a weaker copy. So I chose one version (Claude Code) that works fully, over two
 versions where one half-works.
 
 **Healthcare as the showcase, with made-up data only** (2026-12-17)
