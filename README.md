@@ -103,6 +103,11 @@ the desktop app's Code tab). Two passed only after a fix to the coach.
 [Results](evals/results/2026-12-20-all-tasks.md) ·
 [raw log](evals/results/raw/2026-12-20-test-log.md)
 
+Before going public, I also ran Claude Code's `/code-review` on the whole
+project (2026-12-21). It found 8 bugs in the scripts behind session scoring,
+`/coach-progress` and `/coach-update`, none in the rubric or grading
+instructions. I fixed 5 and listed the other 3 under Known limits.
+
 Honest limits of this testing: 11 tasks, one person, one model. It shows the
 coach behaves as designed on these cases. It does not prove the coach makes
 people better at prompting.
@@ -148,6 +153,11 @@ claude plugin install ai-fluency-coach@ai-fluency --scope user
 
 Then start Claude Code and type `/prompt-review` or `/coach-on`.
 
+> **Sign-in note:** session scoring (`/coach-on`) runs a background grader
+> with your normal Claude Code sign-in (`claude login`). It doesn't work if
+> you sign in with an API key or a company cloud account (Bedrock or
+> Vertex). `/prompt-review` works with any sign-in.
+
 ## Known limits
 
 - Scores are self-tracked practice scores, not an official assessment.
@@ -161,6 +171,12 @@ Then start Claude Code and type `/prompt-review` or `/coach-on`.
   course videos.
 - The coach shares Claude's own limits. It can flag risky topics, but it
   doesn't verify Claude's answers.
+- Session scoring needs the standard Claude Code sign-in (see Install).
+- Session scoring skips prompts that start with `<`, such as `<context>`,
+  because Claude Code's own system messages start that way. Use
+  `/prompt-review` for those.
+- When Claude uses tools during an answer, the session score can appear under
+  an earlier line instead of the final answer. It's still saved correctly.
 
 ## Sources and credit
 
