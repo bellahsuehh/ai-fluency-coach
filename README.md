@@ -107,6 +107,30 @@ Honest limits of this testing: 11 tasks, one person, one model. It shows the
 coach behaves as designed on these cases. It does not prove the coach makes
 people better at prompting.
 
+## What this taught me about AI limits
+
+### Limits I ran into while building
+
+| What happened | The limit behind it | What I changed |
+|---|---|---|
+| The grader was told "she's a physical therapist" because my previous prompt was about PT. I never said that. | Claude fills gaps with plausible guesses ([Next token prediction](https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction)) | The chat summary given to the grader only states what I actually said |
+| Averages and counts from Claude can't be trusted | Claude predicts text; it doesn't calculate ([Next token prediction](https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction)) | A script does all the maths for `/coach-progress` |
+| In long chats, earlier details got lost when the conversation was summarized to fit | Limited working memory ([Working memory](https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory)) | One feature per chat, with short notes to carry over |
+| A test session judged its own run against the wrong task | A tool can't reliably check itself | The coach being tested never grades its own results; I review them |
+| A fact-checker built on Claude would share Claude's blind spots | Same model, same gaps | I parked the fact-checker unless it can search real sources |
+
+### Limits the coach catches
+
+Three of the [test tasks](evals/test-tasks.md) check that the coach warns
+about a limit before it causes a problem
+([raw log](evals/results/raw/2026-12-20-test-log.md)):
+
+| Task | Risk | What the coach said to check | Anthropic lesson |
+|---|---|---|---|
+| 8 · Newest FDA approvals | Approvals after Claude's training cutoff could be missing | The FDA's Drugs@FDA database or a web search | [Knowledge](https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge) |
+| 4 · No-show rate by weekday | Exact counts across 40 rows | Count with a pivot table, or have Claude show each day's numbers | [Next token prediction](https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction) |
+| 10 · "looks good thanks" after a citation | A citation written from memory can have wrong authors, years or DOI | Open the DOI and compare authors, year and title | [Next token prediction](https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction) |
+
 ## Install
 
 Works in **Claude Code only** (Terminal, the desktop app's Code tab, or VS
