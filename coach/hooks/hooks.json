@@ -6,7 +6,8 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/session_coach.py\" start",
-            "async": true
+            "async": true,
+            "timeout": 150
           }
         ]
       }
