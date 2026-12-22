@@ -47,8 +47,8 @@ well-known facts. Flag when the prompt asks about:
 Format, one line, plain words:
 `⚠ [Reason]: Claude may sound sure but be wrong here. Check: [how].`
 Example: `⚠ Insurer rules: Claude may sound sure but be wrong here. Check: the payer's written policy.`
-"How" is a specific way to check: web search, a named source, the real
-document, or the fact-checker. Show at most one warning; pick the biggest risk.
+"How" is a specific way to check: web search, a named source, or the real
+document. Show at most one warning; pick the biggest risk.
 
 ## Output: `standard` mode
 

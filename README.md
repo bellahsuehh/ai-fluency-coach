@@ -117,7 +117,6 @@ people better at prompting.
 | Averages and counts from Claude can't be trusted | Claude predicts text; it doesn't calculate ([Next token prediction](https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction)) | A script does all the maths for `/coach-progress` |
 | In long chats, earlier details got lost when the conversation was summarized to fit | Limited working memory ([Working memory](https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory)) | One feature per chat, with short notes to carry over |
 | A test session judged its own run against the wrong task | A tool can't reliably check itself | The coach being tested never grades its own results; I review them |
-| A fact-checker built on Claude would share Claude's blind spots | Same model, same gaps | I parked the fact-checker unless it can search real sources |
 
 ### Limits the coach catches
 
@@ -161,7 +160,7 @@ Then start Claude Code and type `/prompt-review` or `/coach-on`.
 - `/coach-update` can't see content that only loads in a browser, such as
   course videos.
 - The coach shares Claude's own limits. It can flag risky topics, but it
-  doesn't fact-check answers.
+  doesn't verify Claude's answers.
 
 ## Sources and credit
 

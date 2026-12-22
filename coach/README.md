@@ -63,10 +63,6 @@ nothing changes until I approve it. Every decision goes in
 lists which test tasks to rerun. The script can't see content that only loads
 in a browser, such as course videos.
 
-## Maybe later
-
-- **fact-checker** helper: would check Claude's answers for invented facts. On hold, because a checker shares Claude's limits unless it searches the web.
-
 ## Files
 
 - `.claude-plugin/plugin.json`: the plugin's name and description
