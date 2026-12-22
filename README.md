@@ -20,7 +20,7 @@ how I'd build, test and maintain an AI tool carefully.
 Most people learn to prompt by trial and error. They rarely check their
 habits against a standard, and they can't tell whether they're improving.
 Anthropic publishes free courses on AI fluency, but a course is something you
-finish, not something that watches your real work.
+finish, not something that watches your real work and tracks progress.
 
 I wanted a coach that:
 - grades real prompts against one clear standard (Anthropic's),

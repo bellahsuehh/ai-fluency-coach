@@ -2,7 +2,7 @@
 
 The main choices I made while building the AI Fluency Coach, and why. The dates
 show when I decided. Some ideas were dropped, and I've kept those here too,
-because cutting things was part of the work.
+because cutting things was part of the decisions I made too.
 
 ## What it is
 
@@ -23,7 +23,7 @@ versions where one half-works.
 
 **Healthcare as the showcase, with made-up data only** (2026-12-17)
 Healthcare is my background and the field I want to work in. It's also where
-a confident wrong answer matters most. Every example is fictional, and one
+a confident wrong answer matters most! Every example is fictional, and one
 test checks that the coach flags pasted patient details before anything else.
 
 ## Where the coaching comes from
@@ -33,13 +33,13 @@ test checks that the coach flags pasted patient details before anything else.
 I didn't want the coach to grade people on my opinions. Anthropic's AI
 Fluency courses and docs are the standard, every rule links to its lesson, and
 when two sources disagree the newer official one wins. I don't copy course
-text; I link to it.
+text, just link to it.
 
 **Every score level is described, not just 1 and 5** (2026-12-19)
 In an early test, a separate grader and I scored the same prompt and matched
-on 4 of 6 areas. After I wrote out what each level from 1 to 5 looks like,
-we matched on 6 of 6. One prompt isn't proof, but it showed vague middle
-scores cause disagreement.
+on 4 of 6 areas. Afterwards, I wrote out what each level from 1 to 5 looks like,
+and then we matched on 6 of 6. One prompt isn't proof, but it showed vague middle
+scores cause disagreement, so I attempted to standardize it.
 
 **License: CC BY-NC-SA 4.0** (2026-12-19)
 The rubric builds on *AI Fluency: Framework and Foundations*, which uses this
@@ -98,7 +98,3 @@ summary is for skimming; the raw log is the evidence.
 It would run a weak and a strong prompt and compare answers. Once the coach
 worked, I realized I didn't need it day to day.
 
-**Fact-checker: maybe later** (2026-12-20)
-A checker built on Claude shares Claude's limits, so it would only add value
-if it searched the web for sources. I left it for a later version rather than
-ship something that sounds safer than it is.
