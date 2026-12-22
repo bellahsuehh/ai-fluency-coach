@@ -19,7 +19,8 @@ and the Claude blog feed. Use its result as the only record of what changed.
 
 - **FIRST_RUN: yes** means there's nothing to compare yet. Tell Bella, ask if
   you should save the starting fingerprints (Step 5), and stop there.
-- **FAILED** pages couldn't be read. List them in one line each and move on.
+- **FAILED** pages couldn't be read. List them in one line each, tell Bella
+  their last saved version was kept, and suggest running `/coach-update` again later.
 - Some Academy content (videos, transcripts, the behavior list in the
   "Behavioral Indicators" tutorial) only loads in a browser, so the script
   can't see changes there. Mention this once in the summary; don't guess.

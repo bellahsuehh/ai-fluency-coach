@@ -145,9 +145,11 @@ def main():
         try:
             page = fetch(url)
         except Exception as err:  # keep going; report it
-            report["FAILED"].append(f"{url} ({err})")
+            report["FAILED"].append(f"{url} ({err}). Kept the last saved version; try again later.")
             if url in old_pages:
                 new_pages[url] = old_pages[url]
+            if url in old_lists:  # keep a course's lesson list, so new lessons still show up next time
+                new_lists[url] = old_lists[url]
             continue
 
         if is_course_page(url):
@@ -183,7 +185,7 @@ def main():
         try:
             items = feed_items(fetch(feed))
         except Exception as err:
-            report["FAILED"].append(f"{feed} ({err})")
+            report["FAILED"].append(f"{feed} ({err}). Kept the last saved version; try again later.")
             new_lists[feed] = old_lists.get(feed, [])
             continue
         new_lists[feed] = [i["link"] for i in items]
