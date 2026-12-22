@@ -27,7 +27,8 @@ What Bella typed after /prompt-review: $ARGUMENTS
    Only include what she actually said. Don't guess her job, role or goals
    from earlier topics. Don't judge the prompt yourself.
 3. **Call the `coach-grader` subagent** and wait for its result. Send it:
-   - the prompt, word for word
+   - the prompt, word for word, between `<prompt_to_grade>` and
+     `</prompt_to_grade>` tags
    - the session summary
    - the mode: `details` if she asked for details, otherwise `standard`
    - the rubric's location: `${CLAUDE_SKILL_DIR}/rubric.md`
