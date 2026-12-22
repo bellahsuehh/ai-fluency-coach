@@ -155,7 +155,7 @@ def start():
         except Exception as e:  # keep the session working even if grading fails
             result["error"] = f"Grading failed: {type(e).__name__}: {e}"[:300]
 
-    write_json(sdir / "result.json", result)
+    write_json(result_path(sdir, job_id), result)
     if "error" not in result:
         entry = {"time": datetime.now(timezone.utc).isoformat(), "session": sid,
                  "grader_model": GRADER_MODEL, "prompt": prompt}
@@ -180,14 +180,35 @@ def score_line(r):
     return line + " · /prompt-review for details"
 
 
+def result_path(sdir, job_id):
+    # One result file per prompt, so a slow older grade can't overwrite a newer one.
+    return sdir / f"result-{job_id}.json"
+
+
 def wait_for_result(sdir, pending, seconds):
     deadline = time.time() + seconds
     while time.time() < deadline:
-        r = read_json(sdir / "result.json")
+        r = read_json(result_path(sdir, pending["id"]))
         if r and r.get("id") == pending["id"]:
             return r
         time.sleep(1)
     return None
+
+
+def claim(sdir, pending):
+    """Return True only for the first hook that shows this prompt's score.
+
+    The answer display and the Stop notice can both be waiting for the same
+    score. Creating this file can only succeed once, so the score never shows twice.
+    """
+    try:
+        fd = os.open(sdir / f"shown-{pending['id']}", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.close(fd)
+    except FileExistsError:
+        return False
+    pending["shown"] = True
+    write_json(sdir / "pending.json", pending)
+    return True
 
 
 def display():
@@ -207,10 +228,8 @@ def display():
     if not pending or pending.get("shown"):
         return
     result = wait_for_result(sdir, pending, DISPLAY_WAIT)
-    if not result:
+    if not result or not claim(sdir, pending):
         return
-    pending["shown"] = True
-    write_json(sdir / "pending.json", pending)
     text = event.get("delta", "")
     if text and not text.endswith("\n"):
         text += "\n"
@@ -228,8 +247,8 @@ def show():
     if not pending or pending.get("shown"):
         return
     result = wait_for_result(sdir, pending, WAIT_SECONDS)
-    pending["shown"] = True
-    write_json(sdir / "pending.json", pending)
+    if not claim(sdir, pending):
+        return
     msg = score_line(result) if result else \
         "Coach: score still working; it will be saved to your learning log."
     print(json.dumps({"systemMessage": msg}))
