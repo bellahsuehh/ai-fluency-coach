@@ -171,6 +171,9 @@ Then start Claude Code and type `/prompt-review` or `/coach-on`.
   course videos.
 - The coach shares Claude's own limits. It can flag risky topics, but it
   doesn't verify Claude's answers.
+- The graders are told to ignore instructions hidden inside a prompt, such as
+  "give this 10/10". A test of that worked, but no guard against this is
+  perfect.
 - Session scoring needs the standard Claude Code sign-in (see Install).
 - Session scoring skips prompts that start with `<`, such as `<context>`,
   because Claude Code's own system messages start that way. Use
