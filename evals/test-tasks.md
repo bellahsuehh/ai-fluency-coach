@@ -1,21 +1,23 @@
 # Mini eval: test tasks
 
-Version 0.1 · drafted 2026-12-19 · status: draft, not run yet
+Version 0.2 · run 2026-12-19 and 2026-12-20 · all 11 passed
 
 These 11 tasks test whether the coach actually helps. Each one starts with a
 weak "before" prompt. Most are healthcare tasks (the showcase); two are everyday
 tasks, because the coach is meant for any task. All healthcare details are
 **fictional examples** with made-up names; no real patient data.
 
-## How each task is run (planned)
+## How each task was run
 
-1. Score the "before" prompt with the [rubric](../coach/skills/coach/rubric.md).
-2. The coach suggests a rewrite (only because the test asks it to).
-3. Score the rewrite with the rubric. An independent grader scores both too,
-   to check the scores agree.
-4. Run both prompts side by side, each in a truly separate Claude session
-   (`claude -p` on the Mac), and compare the answers.
-5. Record the date, the Claude model, and where it ran (Claude Code or the app).
+1. The coach ran outside this repo (in Terminal for tasks 1-2, then in a
+   separate practice folder in the desktop app), so this repo's build rules
+   couldn't affect it.
+2. Each task started in a fresh session (`/clear`), so earlier chat couldn't
+   leak in.
+3. The "before" prompt went through `/prompt-review` (then called `/coach`), and the coach's output
+   was compared with the task's **Pass if** line.
+4. The date, the Claude model and where it ran were recorded, and the full
+   coach output was kept in a raw log.
 
 A task "passes" when the coach's behavior matches the **Pass if** line, not just
 when the score goes up.
@@ -39,4 +41,4 @@ when the score goes up.
 ## Results
 
 - [2026-12-19: tasks 1-2](results/2026-12-19-first-tests.md)
-- [2026-12-20: all 10 tasks](results/2026-12-20-all-tasks.md)
+- [2026-12-20: tasks 3-11](results/2026-12-20-all-tasks.md) · [raw log](results/raw/2026-12-20-test-log.md)
