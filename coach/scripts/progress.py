@@ -88,8 +88,13 @@ def load(path):
             continue
         if not isinstance(e.get("overall"), (int, float)):
             continue
+        scores = e.get("scores")
+        weakest = e.get("weakest")
+        if isinstance(weakest, list):  # the grader may name two tied areas; use the first
+            weakest = weakest[0] if weakest else None
         entries.append({"time": e.get("time", ""), "overall": e["overall"],
-                        "scores": e.get("scores") or {}, "weakest": e.get("weakest")})
+                        "scores": scores if isinstance(scores, dict) else {},
+                        "weakest": weakest if isinstance(weakest, str) else None})
     entries.sort(key=lambda e: e["time"])
     return entries
 
