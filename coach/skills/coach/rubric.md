@@ -1,6 +1,6 @@
 # Coach scoring rubric
 
-Version 0.2 · updated 2026-12-19 · status: draft
+Version 0.2 · updated 2026-12-19 · status: in use
 
 The coach scores prompts against seven criteria drawn from Anthropic's AI Fluency
 framework (Delegation, Description, Discernment, Diligence). Every criterion links
@@ -132,7 +132,8 @@ Scored prompts that graders can compare against. Both prompts are Bella's own te
 - 2026-12-19: an independent grader and the main conversation scored the Blue Ocean
   prompt. Before the levels above were written, they matched on 4 of 6 criteria.
   With the levels, they matched on 6 of 6. One prompt is not proof; the mini eval
-  will test at least 10 prompts.
+  then tested 11 prompts, all passing
+  ([results](../../../evals/results/2026-12-20-all-tasks.md)).
 
 ## Credit
 

@@ -1,3 +1,3 @@
 # Plugin manifest
 
-The plugin's ID card, `plugin.json` (name, version, description), goes here. Coming in January 2027.
+`plugin.json` is the plugin's ID card: its name, version, description and license.
