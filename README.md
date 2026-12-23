@@ -49,7 +49,9 @@ Then it suggested a better version, with blanks for details only I know:
 
 ![The better version of the prompt suggested by /prompt-review](docs/images/prompt-review-better.png)
 
-<!-- SCREENSHOT: one-line score under an answer (docs/images/session-score.png) -->
+With `/coach-on`, every prompt gets one line under Claude's answer instead:
+
+![A session score line under Claude's answer](docs/images/session-score.png)
 
 ### How a prompt is scored
 
