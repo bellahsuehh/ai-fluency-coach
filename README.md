@@ -34,11 +34,21 @@ I wanted a coach that:
 | Command | What happens |
 |---|---|
 | `/prompt-review [prompt]` | Scores a prompt **before** I send it, without running it. Shows the overall score, the 2-3 weakest areas with one tip each, and a better version. `details` shows all 7 scores. |
-| `/coach-on` and `/coach-off` | Session coaching. While it's on, every prompt gets a one-line score under Claude's answer, and the score is saved to a private learning log on my computer. |
+| `/coach-on` and `/coach-off` | Session coaching. While it's on, every prompt gets a one-line score under Claude's answer, and the score is saved to a private learning log on my computer. Casual replies ("ok, next") and quick clarifying questions aren't scored. |
 | `/coach-progress` | Compares my first 10 and last 10 scored prompts, shows each area's average, names one area to focus on, and links the Anthropic lesson for it. Opens a chart page. |
 | `/coach-update` | Maintenance tool for this repo. Checks Anthropic's sources for changes and new lessons, then proposes edits one at a time. Nothing changes until I approve it. |
 
-<!-- SCREENSHOT: /prompt-review result (docs/images/prompt-review.png) -->
+**Example.** I ran `/prompt-review` on: *"I want to build an AI agent for my
+workplace. I work in healthcare. What are some ideas I could build?"*
+(typos fixed). It scored the prompt and named the weakest areas, with a tip
+and a source for each:
+
+![A /prompt-review result: score, weakest areas, tips and sources](docs/images/prompt-review.png)
+
+Then it suggested a better version, with blanks for details only I know:
+
+![The better version of the prompt suggested by /prompt-review](docs/images/prompt-review-better.png)
+
 <!-- SCREENSHOT: one-line score under an answer (docs/images/session-score.png) -->
 
 ### How a prompt is scored
