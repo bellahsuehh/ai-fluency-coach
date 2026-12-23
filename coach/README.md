@@ -22,7 +22,8 @@ computer, which regular Claude chats don't support.
 - **`/ai-fluency-coach:coach-on`** and **`coach-off`**: session coaching. While
   it's on, each prompt gets a one-line score under Claude's answer, graded in
   the background by a separate helper, and saved to a private learning log on
-  my computer. Type your first prompt right after `/coach-on` to turn it on
+  my computer. Casual replies and quick clarifying questions show "casual
+  reply, not scored" instead. Type your first prompt right after `/coach-on` to turn it on
   and get that prompt answered and scored in one step. See `hooks/README.md`.
 
 - **`/ai-fluency-coach:coach-progress`**: shows how my scores change over time

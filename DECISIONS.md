@@ -60,6 +60,13 @@ Session mode shows one line under each answer and saves the score. The main
 point is tracking progress over time. If I want detail, I run
 `/prompt-review`.
 
+**Casual replies aren't scored** (2026-12-22)
+Replies like "ok, next" or "what does that mean?" were getting low scores and
+pulling down my average, even though they aren't really prompts. Now replies of
+3 words or fewer are skipped, and the grader skips casual replies and quick
+clarifying questions. The trade-off: the Follow-up area gets scored less often
+in sessions. `/prompt-review` still grades it whenever I ask.
+
 **A faster model for session scores** (2026-12-20)
 Session scores use Sonnet in the background, so they're quick and use less of
 my usage limit. `/prompt-review` uses my default model for when the exact

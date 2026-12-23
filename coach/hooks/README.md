@@ -6,7 +6,9 @@ moments, so the coach scores every prompt even in a long chat.
 - **When I send a prompt** (`UserPromptSubmit`, runs in the background): if
   coaching is on, a separate grader (Sonnet, via `claude -p`) scores the
   prompt with the rubric. It sees the prompt and my last 3 prompts, not
-  Claude's answers.
+  Claude's answers. Replies of 3 words or fewer are skipped without a grader,
+  and the grader skips casual replies and quick clarifying questions. If the
+  grader's reply has no score, it tries once more.
 - **While Claude's answer appears** (`MessageDisplay`): adds one line to the
   bottom of the answer on screen, such as
   `Prompt: 3.6/5 · Solid · weakest: Context`. The end of the answer can wait

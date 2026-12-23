@@ -24,6 +24,8 @@ from pathlib import Path
 GRADER_MODEL = "sonnet"
 CONTEXT_PROMPTS = 3      # earlier prompts the grader sees as background
 WAIT_SECONDS = 50        # how long the Stop hook waits for a score
+SHORT_REPLY_WORDS = 3    # replies this short are never graded
+GRADE_SECONDS = 130     # total time for grading, retry included (hook limit is 150)
 DISPLAY_WAIT = 30        # how long the end of Claude's answer waits for a score
 CHILD_FLAG = "AI_FLUENCY_COACH_GRADER"  # set while the grader runs, so its own hooks skip
 
@@ -120,6 +122,11 @@ def start():
     job_id = str(time.time())
     write_json(sdir / "pending.json", {"id": job_id, "shown": False})
 
+    # Very short replies ("ok", "next", "thanks") aren't graded at all.
+    if len(prompt.split()) <= SHORT_REPLY_WORDS:
+        write_json(result_path(sdir, job_id), {"id": job_id, "skipped": True})
+        return
+
     root = plugin_root()
     rubric = (root / "skills" / "coach" / "rubric.md").read_text()
     instructions = (root / "scripts" / "session_grader_instructions.md").read_text()
@@ -142,21 +149,48 @@ def start():
         env = {k: v for k, v in os.environ.items()
                if "CLAUDE" not in k and "ANTHROPIC" not in k}
         env[CHILD_FLAG] = "1"
-        try:
-            out = subprocess.run(
-                [claude, "-p", "--model", GRADER_MODEL, "--tools", "",
-                 "--no-session-persistence", "--system-prompt", instructions, task],
-                cwd=base, env=env, capture_output=True, text=True, timeout=120)
-            text = out.stdout
-            if "{" not in text:
-                detail = (out.stderr or text or f"exit code {out.returncode}").strip()
-                raise ValueError(" ".join(detail.split())[:200])
-            graded = json.loads(text[text.index("{"):text.rindex("}") + 1])
-            result.update(graded)
-        except Exception as e:  # keep the session working even if grading fails
-            result["error"] = f"Grading failed: {type(e).__name__}: {e}"[:300]
+        # Try twice if the grader's reply has no score, as long as there's time
+        # left before the hook's 150-second limit.
+        deadline = time.time() + GRADE_SECONDS
+        for attempt in range(2):
+            try:
+                out = subprocess.run(
+                    [claude, "-p", "--model", GRADER_MODEL, "--tools", "",
+                     "--no-session-persistence", "--system-prompt", instructions, task],
+                    cwd=base, env=env, capture_output=True, text=True,
+                    timeout=max(1, deadline - time.time()))
+                text = out.stdout
+                if "{" not in text:
+                    detail = (out.stderr or text or f"exit code {out.returncode}").strip()
+                    raise ValueError(" ".join(detail.split())[:200])
+                graded = json.loads(text[text.index("{"):text.rindex("}") + 1])
+                # Sometimes the grader tucks the totals inside "scores"; move them out.
+                if isinstance(graded, dict) and graded.get("skip") is True:
+                    # The grader decided this is a casual reply, not a prompt to score.
+                    result.pop("error", None)
+                    result["skipped"] = True
+                    break
+                inner = graded.get("scores") if isinstance(graded, dict) else None
+                if isinstance(inner, dict) and "overall" not in graded:
+                    for key in ("overall", "level", "weakest", "tip", "privacy"):
+                        if key in inner:
+                            graded[key] = inner.pop(key)
+                if not isinstance(graded, dict) or not isinstance(graded.get("overall"), (int, float)):
+                    raise ValueError("the grader's reply had no score")
+                result.pop("error", None)
+                result.update(graded)
+                break
+            except subprocess.TimeoutExpired:
+                result["error"] = "Grading failed: the grader took too long"
+                break
+            except Exception as e:  # keep the session working even if grading fails
+                result["error"] = f"Grading failed: {type(e).__name__}: {e}"[:300]
+                if deadline - time.time() < 20:
+                    break
 
     write_json(result_path(sdir, job_id), result)
+    if result.get("skipped"):
+        return  # casual replies stay out of the history and the learning log
 
     # Keep this prompt as background for grading the next ones, unless it may
     # hold private details. If grading failed we can't tell, so hide it too.
@@ -180,6 +214,8 @@ def start():
 
 
 def score_line(r):
+    if r.get("skipped"):
+        return "Coach: casual reply, not scored"
     if "error" in r:
         return f"Coach: no score this time ({r['error']})"
     applied = [v for v in (r.get("scores") or {}).values() if v is not None]
