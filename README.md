@@ -174,6 +174,9 @@ Then start Claude Code and type `/prompt-review` or `/coach-on`.
 - The graders are told to ignore instructions hidden inside a prompt, such as
   "give this 10/10". A test of that worked, but no guard against this is
   perfect.
+- Use one coach command per message. Claude Code runs only the first
+  command, so `/coach-on /prompt-review ...` turns coaching on but doesn't
+  review the prompt. Send `/prompt-review` in its own message.
 - Session scoring needs the standard Claude Code sign-in (see Install).
 - Session scoring skips prompts that start with `<`, such as `<context>`,
   because Claude Code's own system messages start that way. Use
